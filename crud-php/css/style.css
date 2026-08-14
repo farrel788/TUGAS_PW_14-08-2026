@@ -1,0 +1,493 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body {
+  background-color: #f4f4f4;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.028) 1px, transparent 1px);
+  background-size: 42px 42px;
+  color: #222;
+  overflow-x: hidden;
+}
+/* Mesh gradient lembut (bergerak sangat pelan) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(200, 200, 200, 0.55), transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(232, 232, 232, 0.7), transparent 45%),
+    radial-gradient(ellipse at 10% 85%, rgba(238, 238, 238, 0.6), transparent 50%),
+    radial-gradient(ellipse at 90% 90%, rgba(210, 210, 210, 0.55), transparent 55%);
+  animation: meshShift 30s ease-in-out infinite alternate;
+}
+@keyframes meshShift {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(-2.5%, 2%) rotate(0.8deg);
+  }
+}
+/* Gelombang SVG di bawah halaman */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 320px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ebebeb' d='M0,192L60,197.3C120,203,240,213,360,208C480,203,600,181,720,176C840,171,960,181,1080,186.7C1200,192,1320,192,1380,192L1440,192L1440,320L0,320Z'/%3E%3C/svg%3E") repeat-x bottom,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240'%3E%3Cpath fill='%23f2f2f2' d='M0,140L120,150.7C240,161,480,183,720,176C960,169,1200,133,1320,115.3L1440,98L1440,240L0,240Z'/%3E%3C/svg%3E") repeat-x bottom;
+  background-size: 1440px 320px, 1440px 240px;
+}
+.container {
+  width: 70%;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+h2 {
+  margin-bottom: 20px;
+  color: #111;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.header h2 {
+  margin-bottom: 0;
+}
+.header .logout {
+  background: transparent;
+  border: 1px solid #ccc;
+  color: #333;
+}
+.header .logout:hover {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp 0.5s ease both;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #222 0%, #444 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 17px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.profile-nama {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1;
+}
+.role-badge {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 9px;
+  border-radius: 20px;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+.role-badge.admin {
+  background: #222;
+}
+.role-badge.user {
+  background: #999;
+}
+.divider {
+  width: 1px;
+  height: 30px;
+  background: #ddd;
+}
+.note {
+  background: #eee;
+  color: #555;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  border-left: 3px solid #999;
+}
+.login-box {
+  width: 380px;
+  margin: 120px auto;
+  background: #fff;
+  padding: 35px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.login-box label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+.pesan {
+  background: #333;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+.btn-login {
+  width: 100%;
+  background: #222;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+.btn-login:hover {
+  background: black;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+table th {
+  background: #333;
+  color: white;
+}
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+table tr:nth-child(even) {
+  background: #f8f8f8;
+}
+a {
+  text-decoration: none;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 5px;
+  color: white;
+  transition: 0.3s;
+}
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+.ic {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.tambah {
+  background: #222;
+}
+.edit {
+  background: #777;
+}
+.hapus {
+  background: #444;
+}
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #222;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: black;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* ==================== Animasi ==================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-10px);
+  }
+  40% {
+    transform: translateX(10px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.container {
+  animation: fadeUp 0.5s ease both;
+}
+.login-box {
+  animation: fadeUp 0.6s ease both;
+}
+.login-box.shake {
+  animation: shake 0.4s ease;
+}
+.form-group {
+  animation: fadeUp 0.5s ease both;
+}
+.form-group:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.form-group:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.form-group:nth-child(3) {
+  animation-delay: 0.25s;
+}
+.anim-row {
+  animation: fadeUp 0.4s ease both;
+}
+input:focus {
+  outline: none;
+  border-color: #222;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.07);
+}
+
+/* Toast sukses */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  background: #222;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: toastIn 0.4s ease both;
+  overflow: hidden;
+}
+.toast.hide {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.toast-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  animation: toastBar 2.5s linear forwards;
+}
+@keyframes toastBar {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0;
+  }
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  background: #f8f8f8;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  margin-top: 20px;
+  animation: fadeUp 0.5s ease both;
+}
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+  color: #bbb;
+  margin-bottom: 12px;
+}
+.empty-state .kosong-judul {
+  color: #555;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.empty-state p {
+  color: #888;
+  font-size: 14px;
+}
+
+/* Modal konfirmasi hapus */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 999;
+}
+.modal-overlay.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease both;
+}
+.modal-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: modalIn 0.3s ease both;
+}
+.modal-card h3 {
+  margin-bottom: 10px;
+}
+.modal-card p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.modal-actions .btn {
+  min-width: 90px;
+}
+.btn.batal {
+  background: #eee;
+  color: #222;
+}
+.btn.batal:hover {
+  background: #ddd;
+  opacity: 1;
+}
+
+/* Link daftar di bawah form login */
+.link-daftar {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #666;
+}
+.link-daftar a {
+  color: #222;
+  font-weight: bold;
+  border-bottom: 1px solid #222;
+}
+.link-daftar a:hover {
+  color: #000;
+}
+
+/* Layar logout */
+.logout-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeUp 0.6s ease both;
+}
+.logout-screen h2 {
+  color: #111;
+  margin-bottom: 8px;
+}
+.logout-screen p {
+  color: #666;
+}
